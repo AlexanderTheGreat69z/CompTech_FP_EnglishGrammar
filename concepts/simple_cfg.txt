@@ -1,0 +1,93 @@
+=====================================================================================
+Proposed CFG
+---------------------------
+S  -> NP VP
+NP -> CN | CN PP
+VP -> CV | CV PP
+PP -> P CN
+
+CN -> A N
+CV -> V | V NP
+
+A -> 'a' | 'the'
+N -> [nouns]
+V -> [verbs]
+P -> [prepositions]
+=====================================================================================
+
+=====================================================================================
+LL(1) Compatible
+---------------------------
+S   -> NP VP
+
+NP  -> CN NP'
+NP' -> PP | ε
+
+VP  -> CV VP'
+VP' -> PP | ε
+
+PP  -> prep CN
+
+CN  -> det JP noun | prop | pnoun
+
+CV  -> verb CV'
+CV' -> NP | ε
+
+JP -> adjv JP' | ε
+JP' -> adjv JP' | ε
+
+=====================================================================================
+
+=====================================================================================
+SPO Format [ LL(1) Compatible ]
+---------------------------
+S       -> SBJ PRD .
+
+SBJ     -> NP
+
+PRD     -> VP PRD'
+PRD'    -> OBJ | ε 
+
+OBJ     -> NP OBJ' | PP 
+OBJ'    -> Clause | ε
+
+Clause  -> conj S
+
+VP      -> verb OAP | aux VP 
+
+NP      -> NP1 NP2
+NP1     -> detr JP noun NP_prep | p_noun | pronoun
+NP2     -> conj NP | ε
+NP_prep -> PP NP_prep | ε 
+
+PP      -> prep NP
+
+JP      -> OAP adjv JP'
+JP'     -> OAP adjv JP' | conj JP JP' | ε
+
+AP      -> advb AP'
+AP'     -> advb AP' | ε
+OAP     -> AP | ε
+
+semi-terminals = ['detr', 'noun', 'verb', 'prep', 'adjv', 'advb', 'prep', 'conj']
+
+=====================================================================================
+
+
+
+                                        S
+-------------------------------------------------------------------------------------
+          SBJ                                   PRD                                 .
+---------------------- ------------------------------------------------------------ -
+          SBJ               VP                           OBJ                        .
+---------------------- ------------- ---------------------------------------------- -
+          NP                VP                            PP                        .
+---------------------- ------------- ---------------------------------------------- -
+          NP                VP       prep                    NP                     .
+---------------------- ------------- ----  ---------------------------------------- -
+          NP                VP       prep         NP        conj        NP          .
+---------------------- ------------- ----  ---------------- ----- ----------------- -
+detr      JP      noun  verb   AP    prep  detr  JP   noun  conj  det   JP    noun  .
+---- -----------  ---- ----- ------- ----  ---- ----  ----  ----- ---  ----- ------ -
+detr adjv   adjv  noun  verb  advb   prep  detr adjv  noun  conj  detr  adjv  noun    
+the  quick brown  fox  jumps swiftly over  the  lazy  dog    and  the  white rabbit .

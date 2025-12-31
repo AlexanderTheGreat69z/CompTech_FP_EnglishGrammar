@@ -1,0 +1,103 @@
+
+
+---------------------------------------------------------------------------------------------------------------------------------------
+
+# Sentence Foundation #
+
+S → Clause S'
+S' → Conj Clause S' | ε
+
+Clause → Declarative | Interrogative | Imperative | Conditional | Reported | Direct
+
+---------------------------------------------------------------------------------------------------------------------------------------
+
+# Sentence Type Parsing #
+
+Declarative → NP VP
+Declarative → NP VP PP
+Declarative → NP Cop AdjP
+Declarative → NP Cop NP
+Declarative → NP Cop PP
+
+Interrogative → Aux NP VP "?"
+Interrogative → Modal NP VP "?"
+Interrogative → WH NP VP "?"
+Interrogative → WH VP "?"
+Interrogative → WH Aux NP VP "?"
+
+Imperative → VB
+Imperative → VB NP
+Imperative → VB NP PP
+Imperative → "do not" VB NP | "don't" Vbase NP
+
+Conditional → "if" Clause , Clause
+
+Reported → NP RV Comp Clause
+Direct → NP RV Quote
+Quote → " Clause "
+
+---------------------------------------------------------------------------------------------------------------------------------------
+
+# Sentence Building Block #
+
+VP → V
+VP → V NP
+VP → V NP PP
+VP → V PP
+VP → Aux VP
+VP → Modal VP
+VP → "be" VC
+VP → have V3
+VP → have V3 PP
+VP → be V3 | be V3 PP      # passive forms
+
+NP → Det N
+NP → Det N PP
+NP → Det AdjP N
+NP → Det AdjP N PP
+NP → ProperNoun
+NP → Pronoun
+NP → NP RelClause
+
+RelClause → RelPron VP
+RelClause → RelPron NP VP
+RelPron → who | which | that
+
+PP → P NP
+
+AdjP → Adj
+AdjP → AdvP Adj
+AdvP → Adv AdvP | ε
+
+---------------------------------------------------------------------------------------------------------------------------------------
+
+# Core Grammar Components #
+
+Det → a | an | the | this | that | these | those | my | your | his | her
+N → dog | cat | student | apple | book | car | idea | teacher | city
+V → eats | ate | sees | saw | likes | liked | helps | helped | meets
+VB  → eat | see | like | help | meet | run | go | take
+VC  → eating | seeing | helping | running | going | taking
+V3 → eaten | seen | helped | taken | gone
+RV → said | told | asked | thought
+Comp → that | if | whether
+
+Aux → is | are | was | were | do | did | have | has
+Modal → will | would | can | could | may | might | must | shall | should
+
+P → in | on | at | with | from | to | under | over | before | after
+Adj → big | small | red | good | bad | new | old
+Adv → quickly | slowly | very | extremely
+Pronoun → I | you | he | she | it | we | they
+ProperNoun → John | Mary | London | NASA
+WH → what | where | when | why | how
+Conj → and | but | or
+DoNot → do not | don’t
+
+---------------------------------------------------------------------------------------------------------------------------------------
+
+
+   NP           VP                 NP             ADP        AdjP*         VP            NP             PART   VP             NP            ADP    NP   CCONJ        NP            ADP            NP          PUNCT
+----------  ---------  -------------------------  ---  ----------------- -----  ----------------------  ----  ----  ----------------------  ---  -----  -----  ----------------- ------  -------------------- -----
+DET   NOUN     VERB    DET     ADJ       NOUN     ADP    ADJ     NOUN     VERB  DET    ADJ     NOUN     PART  VERB  DET   ADJ      NOUN     ADP  PROPN  CCONJ   NOUN     NOUN      ADP   DET   NOUN   NOUN    PUNCT             
+This study  presented  an educational simulation  of   genetic evolution using   a   genetic algorithm   to   model the gradual adaptation   of   DNA    and   protein sequences toward   a   target sequence  .

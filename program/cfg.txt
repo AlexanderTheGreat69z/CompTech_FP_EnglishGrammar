@@ -1,0 +1,20 @@
+S -> NP VP punc
+NP -> CN NP'
+NP' -> PP | ε
+
+VP -> CV VP1
+VP1 -> AP VP2 | VP2
+VP2 -> PP | ε
+
+PP -> prep CN
+
+CN -> det JP noun | prop | pron
+
+CV -> verb CV'
+CV' -> NP | ε
+
+JP -> adjv JP' | ε
+JP' -> adjv JP' | ε
+
+AP -> advb AP'
+AP' -> advb AP' | ε

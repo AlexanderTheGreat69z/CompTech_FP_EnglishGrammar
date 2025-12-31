@@ -1,0 +1,67 @@
+
+---------------------------------------------------------------------------------------------------------------------------------------
+
+<sentence>          ::= <clause> { <conj> <clause> }
+
+<clause>            ::= <declarative> | <interrogative> | <imperative> | <conditional> | <reported_speech> | <direct_speech>
+
+---------------------------------------------------------------------------------------------------------------------------------------
+
+<declarative>       ::= <noun_phrase> <verb_phrase> [ <prep_phrase> ]
+
+<interrogative>     ::= <aux> <noun_phrase> <verb_phrase> "?" | <modal> <noun_phrase> <verb_phrase> "?" | 
+                        <wh_word> <noun_phrase> <verb_phrase> "?" | <wh_word> <verb_phrase> "?" | <wh_word> <aux> <noun_phrase> <verb_phrase> "?"
+
+<imperative>        ::= <v_base> [ <noun_phrase> ] [ <prep_phrase> ] | "Do" "not" <v_base> [ <noun_phrase> ] [ <prep_phrase> ]
+
+<conditional>       ::= "if" <clause> "," <clause>
+
+<reported_speech>   ::= <noun_phrase> <report_verb> <comp> <clause>
+<direct_speech>     ::= <noun_phrase> <report_verb> <quote>
+<quote>             ::= '"' <clause> '"' 
+
+---------------------------------------------------------------------------------------------------------------------------------------
+
+<noun_phrase>       ::= <det> <nominal> | <proper_noun> | <pronoun> | <noun_phrase> <rel_clause>
+<nominal>           ::= <adjp> <noun> { <prep_phrase> } | <noun> { <prep_phrase> }
+<rel_clause>        ::= <rel_pron> <verb_phrase> | <rel_pron> <noun_phrase> <verb_phrase>
+
+<verb_phrase>       ::= <verb> | <verb> <noun_phrase> | <verb> <noun_phrase> <prep_phrase> | <verb> <prep_phrase> | <aux> <verb_phrase> | 
+                        "be" <v_ing> | "have" <v_perf> | "be" <v_perf> [ <prep_phrase> ]
+
+<prep_phrase>       ::= <prep> <noun_phrase>
+
+<adj_phrase>        ::= <adjective> | <adv_phrase> <adjective>
+
+<adv_phrase>        ::= <adverb> | <adverb> <adv_phrase>
+
+---------------------------------------------------------------------------------------------------------------------------------------
+
+<noun>              ::= "boy" | "girl" | "farmer" | "dog" | "stick" | "book" | "city" | "idea" | ...
+<pronoun>           ::= "I" | "you" | "he" | "she" | "it" | "we" | "they"
+<proper_noun>       ::= "John" | "Mary" | "London" | "NASA" | ...
+
+<verb>              ::= <v_base> | <v_past> | <v_perf> | <v_ing>
+<v_base>            ::= "eat" | "see" | "go" | "take" | "say" | "shout" | "help" | ...
+<v_past>            ::= "ate" | "saw" | "went" | "took" | "said" | ...
+<v_perf>            ::= "eaten" | "seen" | "gone" | "taken" | ...
+<v_ing>             ::= "eating" | "seeing" | "going" | "taking" | ...
+<report_verb>       ::= "said" | "told" | "asked" | "shouted" | "remarked" | "claimed" | "thought"
+<comp>              ::= "that" | "if" | "whether"
+
+<det>               ::= "a" | "an" | "the" | "this" | "that" | "these" | "those" | "my" | "your" | "his" | "her" | "their" | "some" | "every"
+<aux>               ::= "do" | "does" | "did" | "is" | "are" | "was" | "were" | "have" | "has" | "had"
+<modal>             ::= "will" | "would" | "can" | "could" | "may" | "might" | "should" | "must" | "shall"
+
+<rel_pron>          ::= "who" | "which" | "that"
+<wh_word>           ::= "what" | "where" | "when" | "why" | "how" | "who" | "which" | "whom"
+
+<prep>              ::= "in" | "on" | "at" | "with" | "from" | "to" | "under" | "over" | "before" | "after"
+<conj>              ::= "and" | "but" | "or"
+
+---------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+

@@ -1,0 +1,66 @@
+-----------------------------------------------------------------
+pos_ definitions:
+-----------------------------------------------------------------
+ADJ     - Adjective (big, old, green, interesting)
+ADP     - Adposition (in, to, during)
+ADV     - Adverb (very, tomorrow, down, where)
+
+AUX     - Auxiliary verb (is, has, will, do)
+DET     - Determiner (a, an, the, this, that)
+INTJ    - Interjection (psst, ouch, bravo, hello)
+CCONJ   - Coordinating conjunction (and, or, but)
+SCONJ   - Subordinating conjunction (if, while, that)
+
+NOUN    - Noun (girl, cat, tree, air, beauty)
+PRON    - Pronoun (I, you, he, she, myself, somebody)
+PROPN   - Proper noun (Mary, John, London, NATO)
+
+VERB - Verb (run, runs, running, eat, ate)
+
+SYM - Symbol ($, %, §, ©)
+PUNCT - Punctuation (., (, ), ?)
+PART - Particle ('s, not)
+
+NUM - Numeral (one, two, first, 1990)
+
+X - Other (adsf, asdfasdf, xyz)
+
+-----------------------------------------------------------------
+tag_ definitions:
+-----------------------------------------------------------------
+NN - Noun, singular (dog, city)
+NNS - Noun, plural (dogs, cities)
+
+NNP - Proper noun, singular (John, London)
+NNPS - Proper noun, plural (Americans, Alps)
+
+PRP - Personal pronoun (I, you, he)
+PRP$ - Possessive pronoun (my, your, his)
+
+VB - Verb, base form (eat)
+VBD - Verb, past tense (ate)
+VBG - Verb, gerund/present participle (eating)
+VBN - Verb, past participle (eaten)
+VBP - Verb, non-3rd person singular present (eat)
+VBZ - Verb, 3rd person singular present (eats)
+
+JJ - Adjective (big, green)
+JJR - Adjective, comparative (bigger, greener)
+JJS - Adjective, superlative (biggest, greenest)
+
+RB - Adverb (quickly, very)
+RBR - Adverb, comparative (faster)
+RBS - Adverb, superlative (fastest)
+
+DT - Determiner (the, a, an)
+
+IN - Preposition/subordinating conjunction
+
+CC - Coordinating conjunction
+
+CD - Cardinal number
+
+
+
+
+
