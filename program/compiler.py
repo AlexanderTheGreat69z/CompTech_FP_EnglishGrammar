@@ -276,18 +276,34 @@ class LL1_Parser:
                 # CONFLICT RESOLUTION RULES:
                 current = self.__parse_table[var][term]
                 
-                # Rule 1: For NPprime with prep, ALWAYS choose PP over ε
-                if var == 'NP\'' and term == 'prep':
-                    if production == 'PP':  # Always choose PP
-                        self.__parse_table[var][term] = production
-                    # If production is ε, ignore it (keep PP)
-                    return
+                # # Rule 1: For NPprime with prep, ALWAYS choose PP over ε
+                # if var == 'NP\'' and term == 'prep':
+                #     if production == 'PP':  # Always choose PP
+                #         self.__parse_table[var][term] = production
+                #     # If production is ε, ignore it (keep PP)
+                #     return
                 
                 # Rule 2: For VPprime with prep, ALWAYS choose PP over ε  
-                if var == 'VP\'' and term == 'prep':
+                if var == 'VP2' and term == 'prep':
                     if production == 'PP':  # Always choose PP
                         self.__parse_table[var][term] = production
                     return
+                
+                # For VP1 conflicts:
+                if var == 'VP1':
+                    # Rule 1: For advb, prefer AP VP2 (adverb first)
+                    if term == 'advb':
+                        if 'AP' in production and 'VP2' in production:
+                            self.__parse_table[var][term] = production  # Choose AP VP2
+                        return
+                    
+                    # Rule 2: For prep, prefer VP2 AP (PP first, then maybe adverb)
+                    if term == 'prep':
+                        if 'VP2' in production and 'AP' in production:
+                            self.__parse_table[var][term] = production  # Choose VP2 AP
+                        elif 'VP2' in production:
+                            self.__parse_table[var][term] = production  # Choose VP2
+                        return
                 
                 # Rule 3: General rule - prefer non-epsilon over epsilon
                 if production == self.cfg.EPSILON and current != self.cfg.EPSILON:
@@ -428,31 +444,36 @@ class LL1_Parser:
         
         # tokens = [x.token_type() for x in tokens]
         
-        index = 0
-        tokens += '$'
+        token_index = 0
+        tokens.append(Token('$', '$', -1))  # End marker
         stack = ['$', self.start_symbol]
         
-        while stack and index < len(tokens):
+        character_index = 0
+        error = None
+        
+        while stack and token_index < len(tokens) and (error is None):
             if _debug: print(f"Stack = {stack}\t")
             
             top = stack.pop()
-            lookahead = tokens[index]
+            lookahead = tokens[token_index]
             
-            if _debug: print(f"Index: {index} | Top = {top} | lookahead = {lookahead}")
-                
-            if top == '$' and lookahead == '$':
-                continue
+            if _debug: print(f"Index: {token_index} | Top = {top} | lookahead = {lookahead}")
             
-            elif top == self.cfg.EPSILON:
-                if _debug: print('Epsilon!\n')
-                continue
+            if top in self.cfg.getTerms() or top == self.cfg.EPSILON or top == '$':
+                if top == self.cfg.EPSILON:
+                    if _debug: print('Epsilon!\n')
+                    continue
+                    
+                elif top == lookahead.token_type() or top == lookahead.data(): 
+                    if _debug: print('Match!\n')
+                    token_index += 1
                 
-            elif top == lookahead.token_type() or top == lookahead.data(): 
-                if _debug: print('Match!\n')
-                index += 1
+                else:
+                    error = (top, lookahead.data(), lookahead.index())
                 
-            else:
+            elif top in self.cfg.getVars():
                 push = self.getParse(top, lookahead.token_type())
+                
                 if _debug: print(f"parse: {push}\n")
                 
                 if push is not None:
@@ -462,7 +483,11 @@ class LL1_Parser:
                         for s in push: stack.append(s)
                         
                 else:
-                    raise ValueError("Invalid input")
-            
-        return True
+                    error = (top, lookahead.data(), lookahead.index())
+                
+            else:
+                error = (top, lookahead.data(), lookahead.index())
+                
+        if error: return error
+        else: return True
         
